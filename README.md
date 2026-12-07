@@ -1,1 +1,25 @@
-# MuscuAndroidV2
+# MuscuAndroidV2 — PWA
+
+Migration web de [MuscuAndroid](../MuscuAndroid). Cette PWA conserve les trois vues et les données de l’app Android : séances par jour, bibliothèque d’exercices et suivi des biceps gauche/droit et des épaules. Les 40 illustrations d’exercices Android sont incluses. Elle fonctionne sur téléphone et ordinateur et peut être installée depuis un navigateur compatible.
+
+## Connexion et données partagées
+
+La connexion utilise Supabase Auth avec le même projet et les mêmes comptes que `limpiezaCasa` et `DomesticInventory`. La table Auth existante `auth.users` est partagée ; aucun compte ni table `users` supplémentaire n’est créé. L’accès aux données Muscu est isolé par identifiant de compte : un compte autorisé dans les autres apps peut se connecter, mais ne voit que son suivi Muscu.
+
+Le schéma déjà exécuté crée les tables `public.muscu_exercises`, `public.muscu_workout_entries` et `public.muscu_measurements`, ainsi que le bucket privé `muscu-exercise-images`. La PWA utilise directement ces tables, leurs règles RLS, et la colonne `source_id` pour les séances et mensurations. Il n’est pas nécessaire d’exécuter un second script de création. La connexion Auth réutilise `auth.users` ; les lignes métier sont filtrées par le compte connecté.
+La configuration publique est dans [`supabase-config.js`](supabase-config.js). Elle contient une clé publishable du projet partagé, jamais une clé `service_role`. Le code d’accès à la table est protégé par les politiques RLS.
+
+## Migrer depuis Android
+
+1. Dans la dernière version de MuscuAndroid, ouvrir **Semaine** puis **Exporter toutes mes données pour la version web**.
+2. Enregistrer `muscu-sauvegarde.json` sur l’appareil utilisé pour la PWA.
+3. Se connecter avec son compte existant, ouvrir **Données**, puis choisir ce fichier.
+4. Vérifier le nombre d’exercices, séances et mensurations, puis confirmer l’import.
+
+Le format `muscu-android-backup-v1` est conservé. L’import reprend les identifiants, dates, séries, répétitions, charges, mesures et images exportées. Il remplace le suivi Muscu du compte connecté ; il est donc conseillé de faire un export JSON avant import si ce compte contient déjà des données. L’export depuis la PWA produit le même format pour sauvegarde.
+
+## Lancer localement
+
+Servir le dossier par HTTP sur `localhost` (un serveur statique suffit), puis ouvrir l’adresse dans un navigateur. Le service worker nécessite HTTPS ou localhost. Une première connexion et synchronisation demandent Internet. Les données privées restent sur Supabase et ne sont jamais mises dans le cache du service worker.
+
+Pour publier, héberger le contenu du dossier à la racine d’un site HTTPS. Tous les chemins sont relatifs pour autoriser un hébergement dans un sous-répertoire. Après une évolution de l’interface, incrémenter `CACHE` dans `sw.js`.
