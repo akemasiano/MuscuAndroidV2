@@ -18,8 +18,13 @@ La configuration publique est dans [`supabase-config.js`](supabase-config.js). E
 
 Le format `muscu-android-backup-v1` est conservé. L’import reprend les identifiants, dates, séries, répétitions, charges, mesures et images exportées. Il remplace le suivi Muscu du compte connecté ; il est donc conseillé de faire un export JSON avant import si ce compte contient déjà des données. L’export depuis la PWA produit le même format pour sauvegarde.
 
+## Déploiement et synchronisation
+
+Le workflow [`.github/workflows/pages.yml`](.github/workflows/pages.yml) publie automatiquement le site sur GitHub Pages à chaque push sur `main` et peut aussi être déclenché depuis GitHub Actions. Dans **Settings → Pages**, sélectionner **GitHub Actions** comme source. Le workflow publie les fichiers nécessaires, les illustrations et le client Supabase, puis attribue un cache versionné à chaque publication. Le service worker active la nouvelle version et recharge l’application lorsqu’un onglet déjà ouvert est contrôlé par l’ancienne version.
+
+Après une modification, la PWA enregistre une copie locale en attente et tente la synchronisation Supabase après 500 ms. Si le réseau est indisponible, elle conserve la file par compte dans le stockage local du navigateur et la renvoie au retour en ligne. Elle vérifie aussi les changements partagés toutes les 15 secondes lorsque l’application est visible, puis au retour dans l’application. Un problème de stockage local ou une réponse Supabase refusée apparaît dans le statut de synchronisation.
 ## Lancer localement
 
 Servir le dossier par HTTP sur `localhost` (un serveur statique suffit), puis ouvrir l’adresse dans un navigateur. Le service worker nécessite HTTPS ou localhost. Une première connexion et synchronisation demandent Internet. Les données privées restent sur Supabase et ne sont jamais mises dans le cache du service worker.
 
-Pour publier, héberger le contenu du dossier à la racine d’un site HTTPS. Tous les chemins sont relatifs pour autoriser un hébergement dans un sous-répertoire. Après une évolution de l’interface, incrémenter `CACHE` dans `sw.js`.
+Pour publier, héberger le contenu du dossier à la racine d’un site HTTPS. Tous les chemins sont relatifs pour autoriser un hébergement dans un sous-répertoire. Le workflow GitHub Pages versionne automatiquement le cache de chaque publication.
