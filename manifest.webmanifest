@@ -1,3 +1,3 @@
 {
-  "name":"Muscu — suivi d’entraînement","short_name":"Muscu","start_url":"./","scope":"./","display":"standalone","background_color":"#f6f7fb","theme_color":"#f6f7fb","icons":[{"src":"./icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+  "name":"Muscu — suivi d’entraînement","short_name":"Muscu","start_url":"./","scope":"./","display":"standalone","background_color":"#f4f2ed","theme_color":"#f4f2ed","icons":[{"src":"./icons/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }

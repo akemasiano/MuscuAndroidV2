@@ -2,6 +2,16 @@
 
 Migration web de [MuscuAndroid](../MuscuAndroid). Cette PWA conserve les trois vues et les données de l’app Android : séances par jour, bibliothèque d’exercices et suivi des biceps gauche/droit et des épaules. Les 40 illustrations d’exercices Android sont incluses. Elle fonctionne sur téléphone et ordinateur et peut être installée depuis un navigateur compatible.
 
+## Parité avec l’application Android
+
+Les trois vues principales reprennent l’organisation mobile de MuscuAndroid :
+
+- **Semaine** : numéro ISO, série hebdomadaire, navigation par semaine, sélection du jour, coches de séances et indicateurs de hausse, cartes illustrées avec dernière performance et saisie actuelle. Le lien d’export JSON reste sur cet écran comme dans l’APK.
+- **Ajouter à la séance** : choix de l’exercice avec son ancienneté, aperçu des positions Départ et Fin, rappel de la dernière performance, séries/répétitions/poids préremplis, commandes +/− et aperçu actualisé avant enregistrement. Cliquer sur une entrée permet de la modifier ou de la supprimer.
+- **Mes exercices** : recherche insensible aux accents, vignette, dernière performance et ancienneté ; création et modification conservent les deux images facultatives.
+- **Mensurations** : cartes des biceps gauche/droit et des épaules, dernière valeur et date relative, variation et courbe lorsque plusieurs dates sont disponibles, puis historique modifiable.
+
+La navigation mobile conserve les trois onglets Android. Le bouton Compte ouvre l’import/export JSON et la déconnexion. Les formulaires s’adaptent à l’écran tactile ; l’authentification, les comptes partagés, la file de synchronisation hors ligne et le bouton de mise à jour restent ceux de la PWA.
 ## Connexion et données partagées
 
 La connexion utilise Supabase Auth avec le même projet et les mêmes comptes que `limpiezaCasa` et `DomesticInventory`. La table Auth existante `auth.users` est partagée ; aucun compte ni table `users` supplémentaire n’est créé. L’accès aux données Muscu est isolé par identifiant de compte : un compte autorisé dans les autres apps peut se connecter, mais ne voit que son suivi Muscu.
